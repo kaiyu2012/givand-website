@@ -4,16 +4,13 @@ Official website for Ningbo Givand Import and Export Co., Ltd.
 
 ## About
 
-This is a modern, responsive React website built with Vite, TypeScript, TailwindCSS, and Framer Motion. The website showcases Givand's building materials wholesale and export services from China.
+A one-page React site built with Vite, TypeScript and TailwindCSS. It presents Givand's building materials
+sourcing, checking and container loading service.
 
-## Features
-
-- ⚡ Fast and responsive design with Vite
-- 🎨 Modern UI with TailwindCSS
-- ✨ Smooth animations with Framer Motion
-- 📱 Mobile-first responsive design
-- 🔍 SEO optimized with meta tags and keywords
-- 🌐 Ready for international clients
+- Company details and page text: `src/content.ts` (also repeated in `index.html` for search engines, and in `public/404.html`).
+- Container drawing on the home page: `src/components/ContainerDiagram.tsx`.
+- `npm run build` also writes the finished page into `dist/index.html`, so search engines can read it without JavaScript.
+- Redirects from older givand.com addresses: `public/_redirects`.
 
 ## Local Development
 

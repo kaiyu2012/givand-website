@@ -1,38 +1,21 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f0f9ff',
-          100: '#e0f2fe',
-          200: '#bae6fd',
-          300: '#7dd3fc',
-          400: '#38bdf8',
-          500: '#0ea5e9',
-          600: '#0284c7',
-          700: '#0369a1',
-          800: '#075985',
-          900: '#0c4a6e',
-        },
+        // Blue taken from the Givand logo.
+        brand: { DEFAULT: '#1d4ed8', dark: '#1a3a9c', deep: '#14275f' },
+        ink: '#121c33',
+        slate: '#4b5875',
+        line: '#d3dbe9',
+        mist: '#edf1f8',
+        // One colour per supplier in the container drawing.
+        cargo: { panels: '#8fb2f7', pipe: '#8593ab', tiles: '#e57a3c', fittings: '#f2c14e', doors: '#2f7f74' },
       },
-      animation: {
-        'fade-in-up': 'fadeInUp 0.6s ease-out',
-        'fade-in': 'fadeIn 0.6s ease-out',
-      },
-      keyframes: {
-        fadeInUp: {
-          '0%': { opacity: '0', transform: 'translateY(20px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
+      fontFamily: {
+        sans: ['Barlow', 'system-ui', 'sans-serif'],
+        display: ['"Barlow Semi Condensed"', 'Barlow', 'system-ui', 'sans-serif'],
       },
     },
   },

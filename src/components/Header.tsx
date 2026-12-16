@@ -1,122 +1,52 @@
-import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useState } from 'react'
+import { NAV } from '../content'
 
 const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'Services', href: '#services' },
-    { name: 'About', href: '#about' },
-    { name: 'Contact', href: '#contact' },
-  ]
+  const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <motion.header
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      className={`fixed w-full top-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-lg' : 'bg-white/90 backdrop-blur-sm'
-      }`}
-    >
-      <nav className="container-custom">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex items-center"
-          >
-            <a href="#home" className="flex items-center space-x-3">
-              <img src="/logo-icon.svg" alt="Givand Logo" className="w-12 h-12" />
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">GIVAND</h1>
-                <p className="text-xs text-gray-600">Import & Export</p>
-              </div>
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <a href="#home" className="flex items-center gap-3" aria-label="Givand home">
+          <img src="/logo-icon.svg" alt="" width={60} height={40} />
+          <span className="leading-none">
+            <span className="block font-display text-2xl font-bold tracking-wide">GIVAND</span>
+            <span className="mt-1 block text-sm text-slate">Import &amp; Export</span>
+          </span>
+        </a>
+
+        <nav aria-label="Main" className="hidden items-center gap-8 md:flex">
+          {NAV.map((item) => (
+            <a key={item.href} href={item.href} className="font-medium hover:text-brand">
+              {item.name}
             </a>
-          </motion.div>
+          ))}
+          <a href="#contact" className="btn !px-5 !py-2.5">
+            Request a quote
+          </a>
+        </nav>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navItems.map((item, index) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * index }}
-                className="text-gray-700 hover:text-primary-600 font-medium transition-colors duration-200"
-              >
-                {item.name}
-              </motion.a>
-            ))}
-            <motion.a
-              href="#contact"
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="btn-primary"
-            >
-              Get Quote
-            </motion.a>
-          </div>
+        <button
+          type="button"
+          className="rounded border border-line px-4 py-2 font-semibold md:hidden"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? 'Close' : 'Menu'}
+        </button>
+      </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden p-2"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            <div className="w-6 h-5 flex flex-col justify-between">
-              <span className={`w-full h-0.5 bg-gray-900 transition-all ${isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''}`}></span>
-              <span className={`w-full h-0.5 bg-gray-900 transition-all ${isMobileMenuOpen ? 'opacity-0' : ''}`}></span>
-              <span className={`w-full h-0.5 bg-gray-900 transition-all ${isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''}`}></span>
-            </div>
-          </button>
+      <nav id="mobile-menu" aria-label="Main" hidden={!isOpen} className="border-t border-line md:!hidden">
+        <div className="wrap flex flex-col py-3">
+          {[...NAV, { name: 'Request a quote', href: '#contact' }].map((item) => (
+            <a key={item.href} href={item.href} className="py-3 font-medium" onClick={() => setIsOpen(false)}>
+              {item.name}
+            </a>
+          ))}
         </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isMobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="py-4 space-y-4">
-                {navItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="block text-gray-700 hover:text-primary-600 font-medium py-2"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </a>
-                ))}
-                <a
-                  href="#contact"
-                  className="block btn-primary text-center"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Get Quote
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </nav>
-    </motion.header>
+    </header>
   )
 }
 

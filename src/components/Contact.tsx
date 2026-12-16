@@ -1,213 +1,123 @@
-import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { COMPANY, CONTACT, REQUEST_DETAILS } from '../content'
+
+const EMPTY = { name: '', email: '', company: '', port: '', message: '' }
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: ''
-  })
+  const [form, setForm] = useState(EMPTY)
+  const [isOpened, setIsOpened] = useState(false)
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    // Note: In production, this should be connected to a backend API or email service
-    const mailtoLink = `mailto:zhu@givand.com?subject=Quote Request from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`
-    window.location.href = mailtoLink
-  }
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm({ ...form, [event.target.name]: event.target.value })
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    })
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault()
+    const details = [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      form.company && `Company: ${form.company}`,
+      form.port && `Destination: ${form.port}`,
+    ].filter(Boolean)
+    const body = encodeURIComponent([...details, '', form.message].join('\n').replace(/\r?\n/g, '\r\n'))
+    const subject = encodeURIComponent(`Quote request from ${form.company || form.name}`)
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${body}`
+    setIsOpened(true)
   }
 
   return (
-    <section id="contact" className="py-20 bg-gradient-to-br from-gray-50 to-white">
-      <div className="container-custom">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="section-title">Get in Touch</h2>
-          <p className="section-subtitle max-w-2xl mx-auto">
-            Ready to start your project? Contact us today for a quote or to discuss your building materials needs.
-          </p>
-        </motion.div>
+    <section id="contact" className="bg-mist py-16 sm:py-24">
+      <div className="wrap grid gap-x-16 gap-y-12 lg:grid-cols-[5fr_7fr]">
+        <div>
+          <h2 className="section-title">Request a quote</h2>
+          <p className="mt-4 text-slate">We can quote faster if you include:</p>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-slate marker:text-brand">
+            {REQUEST_DETAILS.map((detail) => (
+              <li key={detail}>{detail}</li>
+            ))}
+          </ul>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Information */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-8"
-          >
+          <dl className="mt-10 space-y-5">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-6">Contact Information</h3>
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">🏢</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Company Name</h4>
-                    <p className="text-gray-600">Ningbo Givand Import and Export Co., Ltd.</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">📍</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Address</h4>
-                    <p className="text-gray-600">
-                      Sun Family, Miaoshan Village, Cicheng Town<br />
-                      Ningbo, Zhejiang, P.R. China 315034
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">📧</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Email</h4>
-                    <a href="mailto:zhu@givand.com" className="text-primary-600 hover:text-primary-700">
-                      zhu@givand.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">📞</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Phone</h4>
-                    <a href="tel:+8657487567622" className="text-primary-600 hover:text-primary-700">
-                      +86-574-87567622
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">⏰</span>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-gray-900 mb-1">Business Hours</h4>
-                    <p className="text-gray-600">
-                      Monday - Friday: 9:00 AM - 6:00 PM (CST)<br />
-                      Saturday: 9:00 AM - 12:00 PM (CST)
-                    </p>
-                  </div>
-                </div>
-              </div>
+              <dt className="font-semibold">Email</dt>
+              <dd>
+                <a href={`mailto:${CONTACT.email}`} className="text-link">
+                  {CONTACT.email}
+                </a>
+              </dd>
             </div>
-
-            {/* Keywords Box */}
-            <div className="bg-primary-50 p-6 rounded-xl border border-primary-200">
-              <h4 className="font-semibold text-gray-900 mb-3">Our Specialties</h4>
-              <div className="flex flex-wrap gap-2">
-                {['Building Materials', 'Wholesale', 'Bulk Purchase', 'China Sourcing', 'Import Export', 'Logistics', 'Shipment', 'Construction Supplies'].map((keyword) => (
-                  <span key={keyword} className="bg-white px-3 py-1 rounded-full text-sm text-gray-700 border border-primary-200">
-                    {keyword}
+            <div>
+              <dt className="font-semibold">Phone</dt>
+              <dd>
+                <a href={CONTACT.phoneHref} className="text-link">
+                  {CONTACT.phone}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Address</dt>
+              <dd className="text-slate">
+                {COMPANY}
+                {CONTACT.address.map((line) => (
+                  <span key={line} className="block">
+                    {line}
                   </span>
                 ))}
-              </div>
+              </dd>
             </div>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-lg">
-              <div className="space-y-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Your Name *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="John Smith"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="john@company.com"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="company" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Company Name
-                  </label>
-                  <input
-                    type="text"
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
-                    placeholder="Your Company Ltd."
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-sm font-semibold text-gray-700 mb-2">
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    rows={5}
-                    className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none"
-                    placeholder="Tell us about your project and requirements..."
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full btn-primary text-center"
-                >
-                  Send Message
-                </button>
-              </div>
-            </form>
-          </motion.div>
+            <div>
+              <dt className="font-semibold">Office hours</dt>
+              <dd className="text-slate">
+                {CONTACT.hours.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
         </div>
+
+        <form onSubmit={handleSubmit} className="self-start border border-line bg-white p-6 sm:p-9">
+          <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+            <label htmlFor="name" className="font-medium">
+              Your name
+              <input id="name" name="name" autoComplete="name" required value={form.name} onChange={handleChange} className="field" />
+            </label>
+            <label htmlFor="email" className="font-medium">
+              Email address
+              <input id="email" name="email" type="email" autoComplete="email" required value={form.email} onChange={handleChange} className="field" />
+            </label>
+            <label htmlFor="company" className="font-medium">
+              Company <span className="font-normal text-slate">(optional)</span>
+              <input id="company" name="company" autoComplete="organization" value={form.company} onChange={handleChange} className="field" />
+            </label>
+            <label htmlFor="port" className="font-medium">
+              Destination port <span className="font-normal text-slate">(optional)</span>
+              <input id="port" name="port" value={form.port} onChange={handleChange} className="field" />
+            </label>
+            <label htmlFor="message" className="font-medium sm:col-span-2">
+              What do you need?
+              <textarea
+                id="message"
+                name="message"
+                required
+                rows={7}
+                value={form.message}
+                onChange={handleChange}
+                placeholder="Products, specifications and quantities"
+                className="field"
+              />
+            </label>
+          </div>
+          <button type="submit" className="btn mt-6 w-full sm:w-auto">
+            Open as an email
+          </button>
+          <p className="mt-4 text-base text-slate" role="status">
+            {isOpened
+              ? `Your email app should now show the request. Press send there. If nothing opened, write to ${CONTACT.email}.`
+              : 'This opens your email app with the request filled in, so you can attach photos or drawings before you send it.'}
+          </p>
+        </form>
       </div>
     </section>
   )

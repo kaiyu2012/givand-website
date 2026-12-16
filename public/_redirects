@@ -6,3 +6,18 @@
 /about/history       https://indeer.org/about/history       301
 /about/exhibitions   https://indeer.org/about/exhibitions   301
 /about/goals         https://indeer.org/about/goals         301
+
+# The site is one page, so send the usual page addresses to the matching section.
+/about                    /#about      301
+/contact                  /#contact    301
+
+# Pages of the 2016 givand.com site.
+/home.html                /            301
+/about-us.html            /#about      301
+/contact-us.html          /#contact    301
+/purchasing-service.html  /#services   301
+/featured-products.html   /#products   301
+/pvc-ceilings.html        /#products   301
+/high-grade-pvc-ceiling.html /#products 301
+/galvanized-steels.html   /#services   301
+/high-grade-textiles.html /#services   301
