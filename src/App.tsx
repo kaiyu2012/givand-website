@@ -7,7 +7,6 @@ import About from './components/About'
 import WhyChooseUs from './components/WhyChooseUs'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import WhatsAppButton from './components/WhatsAppButton'
 
 function App() {
   useEffect(() => {
@@ -50,7 +49,6 @@ function App() {
         <Contact />
       </main>
       <Footer />
-      <WhatsAppButton />
     </div>
   )
 }

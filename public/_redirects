@@ -1,0 +1,8 @@
+# Indeer Industrial and Trading Co., Limited pages that were on givand.com in
+# December 2026 and now live on indeer.org.
+/products            https://indeer.org/products            301
+/products/*          https://indeer.org/products/:splat     301
+/sourcing            https://indeer.org/sourcing            301
+/about/history       https://indeer.org/about/history       301
+/about/exhibitions   https://indeer.org/about/exhibitions   301
+/about/goals         https://indeer.org/about/goals         301
