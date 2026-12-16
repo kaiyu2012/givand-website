@@ -49,9 +49,10 @@ const Footer = () => {
 
         <div className="border-t border-gray-800 mt-8 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm mb-4 md:mb-0">
-              &copy; {currentYear} Ningbo Givand Import and Export Co., Ltd. All rights reserved.
-            </p>
+            <div className="text-gray-400 text-sm mb-4 md:mb-0 text-center md:text-left">
+              <p>&copy; {currentYear} Ningbo Givand Import and Export Co., Ltd. All rights reserved.</p>
+              <p className="mt-1">Website Designer: Monocell Canada</p>
+            </div>
             <div className="flex space-x-6 text-sm text-gray-400">
               <a href="#" className="hover:text-primary-400 transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-primary-400 transition-colors">Terms of Service</a>
