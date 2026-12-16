@@ -12,7 +12,7 @@ const Contact = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     // Note: In production, this should be connected to a backend API or email service
-    const mailtoLink = `mailto:sunlibo@givand.com?subject=Quote Request from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`
+    const mailtoLink = `mailto:zhu@givand.com?subject=Quote Request from ${formData.name}&body=Name: ${formData.name}%0D%0AEmail: ${formData.email}%0D%0ACompany: ${formData.company}%0D%0A%0D%0AMessage:%0D%0A${formData.message}`
     window.location.href = mailtoLink
   }
 
@@ -81,8 +81,20 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">Email</h4>
-                    <a href="mailto:sunlibo@givand.com" className="text-primary-600 hover:text-primary-700">
-                      sunlibo@givand.com
+                    <a href="mailto:zhu@givand.com" className="text-primary-600 hover:text-primary-700">
+                      zhu@givand.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <span className="text-2xl">📞</span>
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900 mb-1">Phone</h4>
+                    <a href="tel:+8657487567622" className="text-primary-600 hover:text-primary-700">
+                      +86-574-87567622
                     </a>
                   </div>
                 </div>
