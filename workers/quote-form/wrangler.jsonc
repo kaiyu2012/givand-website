@@ -1,0 +1,15 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "givand-quote-form",
+  "main": "src/index.js",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "givand.com/api/quote", "zone_name": "givand.com" }],
+  "observability": { "enabled": true },
+  // Sends from indeer.org because email is set up in Cloudflare for that domain.
+  // The recipients are in the QUOTE_TO secret (comma separated). Each one must be a
+  // verified destination address under Email Routing in this Cloudflare account.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["quotes@indeer.org"] }],
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "7401", "simple": { "limit": 5, "period": 60 } }]
+}

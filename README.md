@@ -11,6 +11,10 @@ sourcing, checking and container loading service.
 - Container drawing on the home page: `src/components/ContainerDiagram.tsx`.
 - `npm run build` also writes the finished page into `dist/index.html`, so search engines can read it without JavaScript.
 - Redirects from older givand.com addresses: `public/_redirects`.
+- Quote form: the page posts to `givand.com/api/quote`, a separate Cloudflare Worker in `workers/quote-form`.
+  It is not deployed by a push. After changing it, run `npx wrangler deploy` in that folder. The people who
+  receive requests are set in its `QUOTE_TO` secret (`npx wrangler secret put QUOTE_TO`, comma separated); each
+  address must first be verified under Email Routing in Cloudflare.
 
 ## Local Development
 
