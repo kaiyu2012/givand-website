@@ -18,8 +18,8 @@ const Footer = () => {
               Ningbo Givand Import and Export Co., Ltd. - Your trusted partner for building materials wholesale and bulk purchase in China since 2014.
             </p>
             <div className="text-sm text-gray-400">
-              <p>📍 Xiqiaotou, Miaoshan Village, Cicheng Town</p>
-              <p>Jiangbei District, Ningbo City, Zhejiang, China 315034</p>
+              <p>📍 Sun Family, Miaoshan Village, Cicheng Town</p>
+              <p>Ningbo, Zhejiang, P.R. China 315034</p>
             </div>
           </div>
 

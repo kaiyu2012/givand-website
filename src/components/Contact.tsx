@@ -68,9 +68,8 @@ const Contact = () => {
                   <div>
                     <h4 className="font-semibold text-gray-900 mb-1">Address</h4>
                     <p className="text-gray-600">
-                      Xiqiaotou, Miaoshan Village, Cicheng Town<br />
-                      Jiangbei District, Ningbo City<br />
-                      Zhejiang Province, China 315034
+                      Sun Family, Miaoshan Village, Cicheng Town<br />
+                      Ningbo, Zhejiang, P.R. China 315034
                     </p>
                   </div>
                 </div>

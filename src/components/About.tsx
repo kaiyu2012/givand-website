@@ -74,9 +74,8 @@ const About = () => {
             <div className="bg-white p-6 rounded-xl shadow-lg border-l-4 border-primary-500">
               <h3 className="text-xl font-bold text-gray-900 mb-2">Our Location</h3>
               <p className="text-gray-600">
-                📍 Xiqiaotou, Miaoshan Village, Cicheng Town<br />
-                Jiangbei District, Ningbo City<br />
-                Zhejiang Province, China 315034
+                📍 Sun Family, Miaoshan Village, Cicheng Town<br />
+                Ningbo, Zhejiang, P.R. China 315034
               </p>
             </div>
           </motion.div>
