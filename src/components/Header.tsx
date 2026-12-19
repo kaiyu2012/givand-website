@@ -8,7 +8,7 @@ const Header = () => {
     <header className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
         <a href="#home" className="flex items-center gap-3" aria-label="Givand home">
-          <img src="/logo-icon.svg" alt="" width={60} height={40} />
+          <img src="/logo-icon.svg?v=2" alt="" width={32} height={48} />
           <span className="leading-none">
             <span className="block font-display text-2xl font-bold tracking-wide">GIVAND</span>
             <span className="mt-1 block text-sm text-slate">Import &amp; Export</span>
