@@ -45,7 +45,12 @@ const Footer = () => (
         <p>
           &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> {COMPANY} All rights reserved.
         </p>
-        <p>Website Designer: Monocell Canada</p>
+        <p>
+          Website Designer:{' '}
+          <a href="https://monocell.studio/" className="underline underline-offset-2 hover:text-white">
+            Monocell Canada
+          </a>
+        </p>
       </div>
     </div>
   </footer>
